@@ -1,33 +1,47 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class GameManager : MonoBehaviour
+public class GameManager : Singleton<GameManager>
 {
-    public static GameManager Instance;
+    [SerializeField] private Text winText;
+    [SerializeField] private GameObject resultPanel;
+    [SerializeField] private Button playAgainButton;
+    [SerializeField] private Button mainMenuButton;
 
-    [SerializeField] private Text winText;      // UI text for winner message
-    [SerializeField] private GameObject gameplayUI; // optional: panel with characters etc.
     private bool _gameEnded;
 
-    private void Awake()
+    protected override void Awake()
     {
-        Instance = this;
-        winText.gameObject.SetActive(false); // hide at start
+        base.Awake();
+
+        winText.gameObject.SetActive(false);
+        resultPanel.SetActive(false);
+
+        playAgainButton.onClick.AddListener(RestartGame);
+        mainMenuButton.onClick.AddListener(ReturnToMainMenu);
     }
 
     public void EndGame(string loser)
     {
-        if (_gameEnded) return; // prevent multiple triggers
+        if (_gameEnded) return;
         _gameEnded = true;
 
-        if (loser.Contains("Medusa"))
-            winText.text = "Perseus Wins!";
-        else
-            winText.text = "Medusa Wins!";
-
+        winText.text = loser.Contains("Medusa") ? "Perseus Wins!" : "Medusa Wins!";
         winText.gameObject.SetActive(true);
+        resultPanel.SetActive(true);
 
-        // optional → freeze gameplay
         Time.timeScale = 0f;
+    }
+
+    private void RestartGame()
+    {
+        Time.timeScale = 1f;
+        LevelManager.Instance.LoadLevel("GameScene");
+    }
+
+    private void ReturnToMainMenu()
+    {
+        Time.timeScale = 1f;
+        LevelManager.Instance.LoadMainMenu();
     }
 }
