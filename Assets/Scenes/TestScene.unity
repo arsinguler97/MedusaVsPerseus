@@ -425,9 +425,9 @@ MonoBehaviour:
   - {fileID: 1815382189, guid: d905796ed2045a24bb98f9ddea459c7d, type: 3}
   spamKey: 109
   eyeProgress: 0
-  decaySpeed: 0.1
-  spamPower: 0.05
-  difficultyIncrease: 0.002
+  decaySpeed: 0.2
+  spamPower: 0.025
+  difficultyIncrease: 0.005
 --- !u!1 &871895284
 GameObject:
   m_ObjectHideFlags: 0
@@ -828,6 +828,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   winText: {fileID: 1052287423}
+  gameplayUI: {fileID: 0}
 --- !u!4 &1167958748
 Transform:
   m_ObjectHideFlags: 0
