@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class LevelManager : Singleton<LevelManager>
 {
@@ -17,13 +18,29 @@ public class LevelManager : Singleton<LevelManager>
     public void LoadLevel(string sceneName)
     {
         Time.timeScale = 1f;
-        SceneManager.UnloadSceneAsync("MainMenu");
-        SceneManager.LoadScene(sceneName, LoadSceneMode.Additive);
+        StartCoroutine(ReloadLevelAsync(sceneName));
     }
 
     public void LoadMainMenu()
     {
         Time.timeScale = 1f;
-        SceneManager.UnloadSceneAsync("GameScene");
-        SceneManager.LoadScene("MainMenu", LoadSceneMode.Additive);    }
+        StartCoroutine(LoadMainMenuAsync());
+    }
+
+    private IEnumerator ReloadLevelAsync(string sceneName)
+    {
+        if (SceneManager.GetSceneByName(sceneName).isLoaded)
+            yield return SceneManager.UnloadSceneAsync(sceneName);
+
+        yield return SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+    }
+
+    private IEnumerator LoadMainMenuAsync()
+    {
+        if (SceneManager.GetSceneByName("GameScene").isLoaded)
+            yield return SceneManager.UnloadSceneAsync("GameScene");
+
+        if (!SceneManager.GetSceneByName("MainMenu").isLoaded)
+            yield return SceneManager.LoadSceneAsync("MainMenu", LoadSceneMode.Additive);
+    }
 }
